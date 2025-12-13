@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
@@ -11,28 +10,102 @@ class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
+        // 🔑 Définition des permissions
         $permissions = [
-            'view dashboard',
+            'media',
+            'accueil',
+            'chorale',
+            'rhapsodie',
+            'gestion partenariat',
             'manage users',
             'manage roles',
             'manage permissions',
+            'manage members',      // pour les leaders
+            'manage finances',     // gestion financière pour PST
         ];
 
         foreach ($permissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
         }
 
-        $superadmin = Role::firstOrCreate(['name' => 'superadmin']);
-        $admin      = Role::firstOrCreate(['name' => 'admin']);
-        $client     = Role::firstOrCreate(['name' => 'client']);
+        // 🏷 Définition des rôles
+        $roles = [
+            'super admin',
+            'pst group',
+            'pst sous group',
+            'pst local',
+            'leader',
+            'technical',
+            'staff',
+            'king',   // membres créant leur compte
+        ];
 
-        $superadmin->givePermissionTo(Permission::all());
+        foreach ($roles as $roleName) {
+            $role = Role::firstOrCreate(['name' => $roleName]);
 
-        $admin->givePermissionTo([
-            'view dashboard',
-            'manage users',
-        ]);
+            switch ($roleName) {
+                case 'super admin':
+                    $role->givePermissionTo(Permission::all());
+                    break;
 
-        // client : permissions minimales
+                case 'pst group':
+                    $role->givePermissionTo([
+                        'media',
+                        'accueil',
+                        'chorale',
+                        'rhapsodie',
+                        'gestion partenariat',
+                        'manage users',
+                        'manage roles',
+                        'manage permissions',
+                        'manage finances',
+                    ]);
+                    break;
+
+                case 'pst sous group':
+                    $role->givePermissionTo([
+                        'accueil',
+                        'chorale',
+                        'rhapsodie',
+                        'manage users',
+                        'manage finances',
+                    ]);
+                    break;
+
+                case 'pst local':
+                    $role->givePermissionTo([
+                        'media',
+                        'accueil',
+                        'chorale',
+                        'rhapsodie',
+                        'gestion partenariat',
+                        'manage users',
+                        'manage finances',
+                    ]);
+                    break;
+
+                case 'leader':
+                    $role->givePermissionTo([
+                        'manage members',
+                        'media',
+                        'accueil',
+                        'chorale',
+                    ]);
+                    break;
+
+                case 'technical':
+                    $role->givePermissionTo(['media']);
+                    break;
+
+                case 'staff':
+                    $role->givePermissionTo(['media', 'gestion partenariat']);
+                    break;
+
+                case 'king':
+                     $role->givePermissionTo(['media', 'gestion partenariat']);
+                    // rôle par défaut pour les membres auto-inscrits, sans permissions spécifiques
+                    break;
+            }
+        }
     }
 }

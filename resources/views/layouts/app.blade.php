@@ -28,9 +28,9 @@
             @endif
 
             <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+             <main class="flex-1 p-4 sm:p-6 md:p-8">
+        @yield('content')
+    </main>
         </div>
     </body>
 </html>

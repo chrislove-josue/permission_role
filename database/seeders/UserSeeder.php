@@ -2,11 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-namespace Database\Seeders;
-use Illuminate\Database\Seeder;
-
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -18,17 +14,43 @@ class UserSeeder extends Seeder
             [
                 'name'  => 'Super Admin',
                 'email' => 'superadmin@kingpush.com',
-                'role'  => 'superadmin',
+                'role'  => 'super admin',
             ],
             [
-                'name'  => 'Admin Principal',
-                'email' => 'admin@kingpush.com',
-                'role'  => 'admin',
+                'name'  => 'PST Groupe',
+                'email' => 'pstgroup@kingpush.com',
+                'role'  => 'pst group',
             ],
             [
-                'name'  => 'Client Démo',
-                'email' => 'client@kingpush.com',
-                'role'  => 'client',
+                'name'  => 'PST Sous Groupe',
+                'email' => 'pstsubgroup@kingpush.com',
+                'role'  => 'pst sous group',
+            ],
+            [
+                'name'  => 'PST Local',
+                'email' => 'pstlocal@kingpush.com',
+                'role'  => 'pst local',
+            ],
+            [
+                'name'  => 'Leader Démo',
+                'email' => 'leader@kingpush.com',
+                'role'  => 'leader',
+            ],
+            [
+                'name'  => 'Staff Démo',
+                'email' => 'staff@kingpush.com',
+                'role'  => 'staff',
+            ],
+            [
+                'name'  => 'Technical Démo',
+                'email' => 'technical@kingpush.com',
+                'role'  => 'technical',
+            ],
+            
+            [
+                'name'  => 'Membre par défaut',
+                'email' => 'king@kingpush.com',
+                'role'  => 'king',
             ],
         ];
 
@@ -41,7 +63,7 @@ class UserSeeder extends Seeder
                 ]
             );
 
-            // Attribution propre du rôle
+            // Attribution du rôle si non présent
             if (! $user->hasRole($data['role'])) {
                 $user->assignRole($data['role']);
             }

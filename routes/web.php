@@ -21,6 +21,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
+    // CRUD Partenariats via DashboardController
+    Route::middleware('can:gestion partenariat')->group(function () {
+        Route::get('/dashboard/partenariat/create', [DashboardController::class, 'create'])
+            ->name('dashboard.partenariat.create');
+        Route::post('/dashboard/partenariat', [DashboardController::class, 'store'])
+            ->name('dashboard.partenariat.store');
+        Route::get('/dashboard/partenariat/{partenariat}/edit', [DashboardController::class, 'edit'])
+            ->name('dashboard.partenariat.edit');
+        Route::put('/dashboard/partenariat/{partenariat}', [DashboardController::class, 'update'])
+            ->name('dashboard.partenariat.update');
+        Route::delete('/dashboard/partenariat/{partenariat}', [DashboardController::class, 'destroy'])
+            ->name('dashboard.partenariat.destroy');
+    });
+
     // Profil utilisateur
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

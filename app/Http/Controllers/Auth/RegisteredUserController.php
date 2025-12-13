@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
-use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -41,8 +40,8 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        // ✅ rôle par défaut
-        $user->assignRole('client');
+        // ✅ Attribution du rôle "king" par défaut pour tous les membres auto-inscrits
+        $user->assignRole('king');
 
         event(new Registered($user));
         Auth::login($user);
